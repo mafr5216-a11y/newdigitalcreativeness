@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Communication Crisis — PT Inovasi Digital Nusantara</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FAF7F2;
+      --ink: #1A1410;
+      --rust: #C0392B;
+      --rust-light: #E8504A;
+      --amber: #D4891A;
+      --muted: #7A6E64;
+      --border: #E0D8CE;
+      --card-bg: #FFFFFF;
+      --column: 680px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 3rem 2rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,.04) 39px, rgba(255,255,255,.04) 40px),
+        repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,.04) 39px, rgba(255,255,255,.04) 40px);
+    }
+    .header-inner { position: relative; z-index: 1; max-width: 800px; margin: auto; }
+
+    .kicker {
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp .6s .1s forwards;
+    }
+    .kicker::before, .kicker::after {
+      content: '';
+      display: block;
+      width: 30px;
+      height: 1px;
+      background: var(--amber);
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: #fff;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp .7s .2s forwards;
+    }
+    header h1 em {
+      font-style: italic;
+      color: var(--rust-light);
+    }
+
+    .header-meta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem;
+      letter-spacing: .08em;
+      color: rgba(250,247,242,.55);
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp .7s .35s forwards;
+    }
+    .header-meta span { display: flex; align-items: center; gap: .4rem; }
+    .dot { width: 3px; height: 3px; border-radius: 50%; background: rgba(250,247,242,.3); }
+
+    /* ── ABSTRACT BAND ── */
+    .abstract-band {
+      background: var(--rust);
+      color: #fff;
+      padding: 2.5rem 2rem;
+    }
+    .abstract-inner {
+      max-width: var(--column);
+      margin: auto;
+    }
+    .abstract-label {
+      font-family: 'DM Mono', monospace;
+      font-size: .65rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.6);
+      margin-bottom: .8rem;
+    }
+    .abstract-inner p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,.92);
+      font-style: italic;
+    }
+
+    /* ── AUTHOR CARD ── */
+    .author-card {
+      max-width: var(--column);
+      margin: 3rem auto 0;
+      padding: 0 2rem;
+    }
+    .author-box {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 1.4rem 1.8rem;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--amber);
+      background: var(--card-bg);
+      border-radius: 4px;
+    }
+    .author-avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--amber), var(--rust));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .author-info { line-height: 1.3; }
+    .author-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    .author-meta {
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      color: var(--muted);
+      margin-top: .25rem;
+      letter-spacing: .05em;
+    }
+
+    /* ── TOC ── */
+    .toc-wrap {
+      max-width: var(--column);
+      margin: 3rem auto 0;
+      padding: 0 2rem;
+    }
+    .toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.6rem 2rem;
+    }
+    .toc-title {
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .toc ol {
+      list-style: none;
+      counter-reset: toc-counter;
+    }
+    .toc ol li {
+      counter-increment: toc-counter;
+      display: flex;
+      align-items: baseline;
+      gap: .75rem;
+      padding: .35rem 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: .92rem;
+    }
+    .toc ol li:last-child { border-bottom: none; }
+    .toc ol li::before {
+      content: counter(toc-counter, decimal-leading-zero);
+      font-family: 'DM Mono', monospace;
+      font-size: .65rem;
+      color: var(--rust);
+      flex-shrink: 0;
+    }
+    .toc ol li a {
+      color: var(--ink);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .toc ol li a:hover { color: var(--rust); }
+
+    /* ── ARTICLE BODY ── */
+    article {
+      max-width: var(--column);
+      margin: 0 auto;
+      padding: 3.5rem 2rem 5rem;
+    }
+
+    .section { margin-bottom: 4rem; }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: .65rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: .6rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 1.2rem;
+    }
+
+    h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--muted);
+      margin: 2.5rem 0 1rem;
+    }
+
+    p {
+      margin-bottom: 1.2rem;
+      color: #2D2520;
+      font-weight: 300;
+    }
+
+    /* ── IMPACT GRIDS ── */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    @media (max-width: 540px) { .impact-grid { grid-template-columns: 1fr; } }
+
+    .impact-card {
+      padding: 1.2rem 1.4rem;
+      border-radius: 4px;
+      display: flex;
+      align-items: flex-start;
+      gap: .9rem;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .impact-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(0,0,0,.07);
+    }
+    .impact-icon {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: .1rem;
+    }
+    .impact-card.verbal .impact-icon { background: rgba(192,57,43,.1); }
+    .impact-card.nonverbal .impact-icon { background: rgba(212,137,26,.12); }
+    .impact-text { font-size: .9rem; line-height: 1.45; color: var(--ink); font-weight: 400; }
+
+    /* ── BEHAVIOUR COMPARISON ── */
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin: 2rem 0;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    @media (max-width: 540px) { .comparison { grid-template-columns: 1fr; } }
+
+    .comparison-col { padding: 1.6rem 1.6rem; }
+    .comparison-col:first-child {
+      background: var(--ink);
+      color: var(--cream);
+      border-right: none;
+    }
+    .comparison-col:last-child {
+      background: #FFF9F0;
+    }
+    .comparison-col h4 {
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .comparison-col:first-child h4 { color: var(--amber); }
+    .comparison-col:last-child h4 { color: var(--rust); }
+    .comparison-col ul { list-style: none; }
+    .comparison-col ul li {
+      font-size: .9rem;
+      line-height: 1.5;
+      padding: .4rem 0;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      display: flex;
+      gap: .6rem;
+      align-items: flex-start;
+    }
+    .comparison-col:last-child ul li { border-bottom: 1px solid rgba(0,0,0,.06); }
+    .comparison-col:first-child ul li { color: rgba(250,247,242,.85); }
+    .comparison-col:last-child ul li { color: var(--ink); }
+    .comparison-col ul li::before { content: '—'; flex-shrink: 0; opacity: .5; }
+
+    /* ── CALLOUT QUOTE ── */
+    .callout {
+      border-left: 3px solid var(--rust);
+      padding: 1.2rem 1.6rem;
+      margin: 2.5rem 0;
+      background: rgba(192,57,43,.04);
+      border-radius: 0 4px 4px 0;
+    }
+    .callout p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    /* ── RECOMMENDATION BOX ── */
+    .reco-box {
+      background: var(--ink);
+      color: var(--cream);
+      border-radius: 6px;
+      padding: 2rem 2.2rem;
+      margin: 2.5rem 0;
+    }
+    .reco-box h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--amber);
+      margin-bottom: 1.2rem;
+    }
+    .reco-list { list-style: none; }
+    .reco-list li {
+      padding: .55rem 0;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      font-size: .92rem;
+      color: rgba(250,247,242,.85);
+      display: flex;
+      gap: .75rem;
+      align-items: flex-start;
+      line-height: 1.5;
+    }
+    .reco-list li:last-child { border-bottom: none; }
+    .reco-num {
+      font-family: 'DM Mono', monospace;
+      font-size: .65rem;
+      color: var(--amber);
+      flex-shrink: 0;
+      padding-top: .18rem;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 3.5rem 0;
+      color: var(--border);
+    }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .divider span { font-size: .7rem; font-family: 'DM Mono', monospace; letter-spacing: .2em; color: var(--muted); }
+
+    /* ── CONCLUSION ── */
+    .conclusion-highlight {
+      padding: 2rem;
+      background: linear-gradient(135deg, rgba(192,57,43,.06), rgba(212,137,26,.06));
+      border: 1px solid rgba(192,57,43,.15);
+      border-radius: 6px;
+      margin-top: 1.5rem;
+    }
+    .conclusion-highlight p { margin: 0; font-size: 1rem; font-style: italic; }
+
+    /* ── REFERENCES ── */
+    .references {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.6rem 2rem;
+      margin-top: 2rem;
+    }
+    .references-label {
+      font-family: 'DM Mono', monospace;
+      font-size: .65rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .references ul { list-style: none; }
+    .references ul li {
+      font-size: .88rem;
+      padding: .4rem 0;
+      color: var(--muted);
+      border-bottom: 1px dashed var(--border);
+      display: flex;
+      gap: .7rem;
+      line-height: 1.5;
+    }
+    .references ul li:last-child { border-bottom: none; }
+    .references ul li::before {
+      content: '▸';
+      color: var(--rust);
+      flex-shrink: 0;
+      font-size: .7rem;
+      padding-top: .15rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2.5rem 2rem;
+      border-top: 1px solid var(--border);
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .1em;
+      color: var(--muted);
+    }
+
+    /* ── PROGRESS BAR ── */
+    #progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      background: var(--rust);
+      width: 0%;
+      z-index: 999;
+      transition: width .1s;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="kicker">Business Communication · Case Study</div>
+    <h1>Communication Crisis in<br><em>PT Inovasi Digital Nusantara</em></h1>
+    <div class="header-meta">
+      <span>Raysan Dewanda Suharto</span>
+      <span class="dot"></span>
+      <span>NIM 25.62.0224</span>
+      <span class="dot"></span>
+      <span>BCIS25</span>
+      <span class="dot"></span>
+      <span>May 2026</span>
+    </div>
+  </div>
+</header>
+
+<!-- ABSTRACT BAND -->
+<div class="abstract-band">
+  <div class="abstract-inner">
+    <div class="abstract-label">Abstract</div>
+    <p>
+      Business communication plays a critical role in organizational success. This article examines the communication crisis experienced by PT Inovasi Digital Nusantara (IDN), an AI-based digital marketing startup. The company suffered from ineffective verbal and nonverbal communication, leading to internal misunderstandings and eroding client trust. This article analyzes the root causes, cascading impacts, and actionable recommendations for recovery.
+    </p>
+  </div>
+</div>
+
+<!-- AUTHOR CARD -->
+<div class="author-card reveal">
+  <div class="author-box">
+    <div class="author-avatar">RD</div>
+    <div class="author-info">
+      <div class="author-name">Raysan Dewanda Suharto</div>
+      <div class="author-meta">NIM: 25.62.0224 &nbsp;·&nbsp; Class: BCIS25 &nbsp;·&nbsp; Published May 26, 2026</div>
+    </div>
+  </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc-wrap reveal">
+  <div class="toc">
+    <div class="toc-title">Table of Contents</div>
+    <ol>
+      <li><a href="#introduction">Introduction</a></li>
+      <li><a href="#verbal">Verbal Communication Problems</a></li>
+      <li><a href="#verbal-impact">Impact of Verbal Communication Errors</a></li>
+      <li><a href="#nonverbal">Nonverbal Communication Problems</a></li>
+      <li><a href="#nonverbal-impact">Impact of Nonverbal Communication Errors</a></li>
+      <li><a href="#recommendations">Recommendations</a></li>
+      <li><a href="#conclusion">Conclusion</a></li>
+    </ol>
+  </div>
+</div>
+
+<!-- ARTICLE BODY -->
+<article>
+
+  <!-- INTRODUCTION -->
+  <section class="section reveal" id="introduction">
+    <div class="section-label">01 &nbsp; Introduction</div>
+    <h2>The Stakes of Communication in the Digital Age</h2>
+    <p>
+      In the digital era, communication has become one of the most decisive aspects of business management. Effective communication helps organizations coordinate work, build trust, and achieve company goals efficiently — particularly for startups navigating rapid growth.
+    </p>
+    <p>
+      PT Inovasi Digital Nusantara (IDN) is a startup providing AI-based digital marketing services to small and medium enterprises (SMEs). Despite impressive early growth, the company began to face mounting communication problems that cascaded into measurable performance degradation — both internally among teams and externally with its client base.
+    </p>
+    <div class="callout">
+      <p>"Communication is not merely a soft skill — it is the structural backbone that either holds a company together or lets it fracture under pressure."</p>
+    </div>
+  </section>
+
+  <div class="divider"><span>Verbal</span></div>
+
+  <!-- VERBAL PROBLEMS -->
+  <section class="section reveal" id="verbal">
+    <div class="section-label">02 &nbsp; Discussion</div>
+    <h2>Verbal Communication Problems</h2>
+    <p>
+      The CEO of PT IDN frequently used highly technical terminology — phrases such as <strong>"predictive analytics"</strong> and <strong>"machine learning optimization"</strong> — during all-hands presentations. Explanations were delivered at speed, with no pauses for questions or discussion.
+    </p>
+    <p>
+      Employees from non-technical divisions were left confused and unable to absorb the material. Rather than asking clarifying questions, most employees chose silence — a symptom of a deeper cultural issue where employees feared being perceived as incompetent.
+    </p>
+    <p>
+      The same communication style was carried into client-facing interactions. SME clients, who lacked technical backgrounds, struggled to understand what services the company was actually offering, creating doubt about the value proposition.
+    </p>
+  </section>
+
+  <!-- VERBAL IMPACT -->
+  <section class="section reveal" id="verbal-impact">
+    <div class="section-label">03 &nbsp; Impact</div>
+    <h2>Impact of Verbal Communication Errors</h2>
+    <div class="impact-grid">
+      <div class="impact-card verbal">
+        <div class="impact-icon">🔀</div>
+        <div class="impact-text">Misunderstandings between divisions due to jargon overload</div>
+      </div>
+      <div class="impact-card verbal">
+        <div class="impact-icon">📉</div>
+        <div class="impact-text">Decreased cross-team coordination and project alignment</div>
+      </div>
+      <div class="impact-card verbal">
+        <div class="impact-icon">⚙️</div>
+        <div class="impact-text">Declining overall work productivity across departments</div>
+      </div>
+      <div class="impact-card verbal">
+        <div class="impact-icon">😟</div>
+        <div class="impact-text">Reduced client satisfaction and weakened trust in the brand</div>
+      </div>
+      <div class="impact-card verbal">
+        <div class="impact-icon">💼</div>
+        <div class="impact-text">Loss of business opportunities due to unclear service positioning</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><span>Nonverbal</span></div>
+
+  <!-- NONVERBAL PROBLEMS -->
+  <section class="section reveal" id="nonverbal">
+    <div class="section-label">04 &nbsp; Discussion</div>
+    <h2>Nonverbal Communication Problems</h2>
+    <p>
+      Compounding the verbal issues, PT IDN also exhibited a significant breakdown in nonverbal communication — the layer of messages transmitted through body language, tone, eye contact, and attentiveness.
+    </p>
+
+    <div class="comparison">
+      <div class="comparison-col">
+        <h4>CEO Behaviour</h4>
+        <ul>
+          <li>Minimal eye contact during presentations</li>
+          <li>Flat, monotone voice — lacking urgency or warmth</li>
+          <li>Limited facial expression</li>
+          <li>No inviting body language for team interaction</li>
+        </ul>
+      </div>
+      <div class="comparison-col">
+        <h4>Employee Behaviour</h4>
+        <ul>
+          <li>Passive posture in meetings</li>
+          <li>Phone use during discussions</li>
+          <li>Visibly unfocused and disengaged</li>
+          <li>No active listening signals to speaker</li>
+        </ul>
+      </div>
+    </div>
+
+    <p>
+      During virtual meetings with clients, the team appeared unresponsive and unprofessional — failing to maintain the kind of attentive, engaged presence that builds confidence in a service provider.
+    </p>
+  </section>
+
+  <!-- NONVERBAL IMPACT -->
+  <section class="section reveal" id="nonverbal-impact">
+    <div class="section-label">05 &nbsp; Impact</div>
+    <h2>Impact of Nonverbal Communication Errors</h2>
+    <div class="impact-grid">
+      <div class="impact-card nonverbal">
+        <div class="impact-icon">😔</div>
+        <div class="impact-text">Reduced employee motivation — leadership felt cold and disconnected</div>
+      </div>
+      <div class="impact-card nonverbal">
+        <div class="impact-icon">🤝</div>
+        <div class="impact-text">Weak discussion dynamics — employees reluctant to contribute</div>
+      </div>
+      <div class="impact-card nonverbal">
+        <div class="impact-icon">🏢</div>
+        <div class="impact-text">Decreased professionalism perceived by external stakeholders</div>
+      </div>
+      <div class="impact-card nonverbal">
+        <div class="impact-icon">📋</div>
+        <div class="impact-text">Declining client trust due to disengaged virtual meeting behaviour</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p>Nonverbal communication accounts for the majority of emotional meaning in any interaction. Even technically accurate words can be undermined entirely by disengaged body language.</p>
+    </div>
+  </section>
+
+  <div class="divider"><span>Recommendations</span></div>
+
+  <!-- RECOMMENDATIONS -->
+  <section class="section reveal" id="recommendations">
+    <div class="section-label">06 &nbsp; Recommendations</div>
+    <h2>Pathways to Communication Recovery</h2>
+    <p>
+      The challenges at PT IDN are serious but resolvable. Below are structured recommendations targeting both the verbal and nonverbal communication gaps identified.
+    </p>
+
+    <div class="reco-box">
+      <h4>Recommended Actions for PT IDN</h4>
+      <ul class="reco-list">
+        <li>
+          <span class="reco-num">01</span>
+          <span>Introduce <strong>plain language guidelines</strong> — ban jargon in all-hands meetings and client-facing materials unless explicitly defined.</span>
+        </li>
+        <li>
+          <span class="reco-num">02</span>
+          <span>Conduct <strong>regular communication training</strong> for leadership and team leads covering both verbal clarity and active listening skills.</span>
+        </li>
+        <li>
+          <span class="reco-num">03</span>
+          <span>Build <strong>structured Q&A time</strong> into every internal meeting — encourage questions by normalizing "no question is too basic."</span>
+        </li>
+        <li>
+          <span class="reco-num">04</span>
+          <span>Develop a <strong>client onboarding glossary</strong> that explains technical services in accessible, non-technical language.</span>
+        </li>
+        <li>
+          <span class="reco-num">05</span>
+          <span>Establish <strong>virtual meeting etiquette standards</strong>: camera on, phone away, active response protocols during client calls.</span>
+        </li>
+        <li>
+          <span class="reco-num">06</span>
+          <span>Create <strong>anonymous feedback channels</strong> so employees can safely flag communication issues without fear of judgment.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="divider"><span>Conclusion</span></div>
+
+  <!-- CONCLUSION -->
+  <section class="section reveal" id="conclusion">
+    <div class="section-label">07 &nbsp; Conclusion</div>
+    <h2>A Crisis That Can Be Turned Around</h2>
+    <p>
+      The communication crisis at PT Inovasi Digital Nusantara demonstrates that even a technically innovative company can be undermined by the fundamentals of human interaction. Ineffective verbal communication created confusion and eroded internal alignment; poor nonverbal communication compounded this by signaling disengagement and unprofessionalism to both employees and clients.
+    </p>
+    <div class="conclusion-highlight">
+      <p>
+        Communication quality is not a peripheral concern — it is a core business function. Companies that invest in clearer, more empathetic, and more intentional communication build stronger teams, earn greater client trust, and create the foundation for sustainable growth.
+      </p>
+    </div>
+
+    <!-- REFERENCES -->
+    <div class="references" style="margin-top: 3rem;">
+      <div class="references-label">References</div>
+      <ul>
+        <li>Amikom University — Business Communication Course Materials. amikom.ac.id</li>
+        <li>Robbins, S. P. &amp; Judge, T. A. — <em>Organizational Behavior</em> (18th ed.). Pearson Education.</li>
+        <li>Bovée, C. L. &amp; Thill, J. V. — <em>Business Communication Today</em>. Pearson Education.</li>
+      </ul>
+    </div>
+  </section>
+
+</article>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Raysan Dewanda Suharto &nbsp;·&nbsp; NIM 25.62.0224 &nbsp;·&nbsp; Class BCIS25</p>
+  <p style="margin-top:.4rem; opacity:.6;">PT Inovasi Digital Nusantara Case Study &nbsp;·&nbsp; Business Communication</p>
+</footer>
+
+<script>
+  // Reading progress bar
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const scrollTop = doc.scrollTop || document.body.scrollTop;
+    const scrollHeight = doc.scrollHeight - doc.clientHeight;
+    const pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+    document.getElementById('progress').style.width = pct + '%';
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
